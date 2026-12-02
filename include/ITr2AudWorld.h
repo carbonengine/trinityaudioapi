@@ -1,7 +1,7 @@
-// Copyright © 2026 CCP ehf.
+// Copyright © 2026 Fenris Creations ehf.
 //
 //    Description:
-//      An interface for telling audio where the scene's origin is in the world.
+//      An interface for trinity to pass the scene origin to audio.
 
 #pragma once
 
@@ -12,12 +12,11 @@ BLUE_INTERFACE( ITr2AudWorld ) :
 	public IRoot
 {
 	/**
-	 * @brief Sets where the scene's origin is in absolute world coordinates.
+	 * @brief Sets the scene origin in absolute world coordinates.
 	 *
-	 * Every position trinity hands to audio is relative to the scene origin, which follows the player.
-	 * Audio adds the origin back, so an object that holds still in the world holds still for Wwise
-	 * while the player moves. Call it once per frame, before positions for that frame are handed over.
-	 * A separate interface so an older audio build fails the cast instead of being called through the wrong vtable slot.
+	 * Trinity provides positions relative to the scene origin, which moves with the player.
+	 * Trinity sets the origin once per frame, before positions for that frame are passed,
+	 * so audio can place static geometry at fixed world coordinates in Wwise.
 	 *
 	 * @param x, y, z The scene origin in the same right-handed axes as the positions, in game units.
 	 */
