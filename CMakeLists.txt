@@ -14,7 +14,7 @@ target_sources(CcpTrinityAudioAPI INTERFACE
         include/IAudioInputMgr.h
         include/IStretchAudio.h
         include/ITr2AudEmitter.h
-        include/ITr2AudGeometry.h
+        include/ITr2AudGeometry2.h
         include/ITr2AudParentBall.h
         include/ITr2AudWorld.h
         include/ITr2BoxVolume.h

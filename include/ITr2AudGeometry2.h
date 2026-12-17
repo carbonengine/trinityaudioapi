@@ -5,8 +5,8 @@
 
 #pragma once
 
-#ifndef ITr2AudGeometry_h_
-#define ITr2AudGeometry_h_
+#ifndef ITr2AudGeometry2_h_
+#define ITr2AudGeometry2_h_
 
 #include <vector>
 #include <cstdint>
@@ -19,14 +19,14 @@ struct Tr2AudGeometryData
 	Vector3 m_maxBounds;
 };
 
-/// Transmission loss that makes an instance use carbon-audio's transmissionLoss setting.
-static constexpr float TR2_AUD_DEFAULT_TRANSMISSION_LOSS = -1.0f;
+/// Makes an instance use carbon-audio's transmissionLoss setting.
+constexpr float TR2_AUD_DEFAULT_TRANSMISSION_LOSS = -1.0f;
 
-BLUE_INTERFACE( ITr2AudGeometry ) :
+BLUE_INTERFACE( ITr2AudGeometry2 ) :
 	public IRoot
 {
-	/// Registers or updates an instance of the geometry set. transmissionLoss is [0, 1] for the
-	/// instance's surfaces, or TR2_AUD_DEFAULT_TRANSMISSION_LOSS for carbon-audio's setting.
+	/// Registers an instance of the geometry set, or updates it and moves it to this set. transmissionLoss
+	/// is [0, 1], higher values are clamped, and a negative one uses carbon-audio's transmissionLoss setting.
 	virtual void SetGeometry(
 		uint64_t geometrySetId,
 		uint64_t instanceId,
