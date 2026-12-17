@@ -19,14 +19,20 @@ struct Tr2AudGeometryData
 	Vector3 m_maxBounds;
 };
 
+/// Transmission loss that makes an instance use carbon-audio's transmissionLoss setting.
+static constexpr float TR2_AUD_DEFAULT_TRANSMISSION_LOSS = -1.0f;
+
 BLUE_INTERFACE( ITr2AudGeometry ) :
 	public IRoot
 {
+	/// Registers or updates an instance of the geometry set. transmissionLoss is [0, 1] for the
+	/// instance's surfaces, or TR2_AUD_DEFAULT_TRANSMISSION_LOSS for carbon-audio's setting.
 	virtual void SetGeometry(
 		uint64_t geometrySetId,
 		uint64_t instanceId,
 		const Tr2AudGeometryData& geometryData,
-		const Matrix& worldTransform ) = 0;
+		const Matrix& worldTransform,
+		float transmissionLoss ) = 0;
 
 	virtual void SetGeometryTransform(
 		uint64_t geometrySetId,
